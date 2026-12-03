@@ -1,0 +1,105 @@
+<!-- FONDO: cambia fondo.jpg por tu imagen -->
+@if (!loader) {
+  <body
+    class="min-h-screen grid place-items-center p-6 font-sans text-zinc-900 bg-[#1b1713] bg-cover bg-center bg-no-repeat"
+    [style.background-image]="'url(./images/' + target + '/fondo.jpg)'"
+  >
+    <main
+      id="app"
+      class="w-full max-w-[920px] grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-center px-6 py-7 md:px-11 md:py-10 rounded-[36px] bg-[{{
+        configConte.background_player
+      }}] border border-white/60
+       backdrop-blur-2xl backdrop-saturate-150 shadow-[0_30px_80px_rgba(0,0,0,.35)]"
+    >
+      <!-- Reproductor -->
+      <section aria-label="Reproductor" class="order-2 md:order-1">
+        <h1 class="text-[15px] font-semibold text-[{{ configConte.primary_color }}]">
+          Selecciona la música
+        </h1>
+
+        <div role="radiogroup" aria-label="Pista" class="grid gap-2.5 mt-3.5 mb-6">
+          <button
+            role="radio"
+            aria-checked="true"
+            data-name="MANT & Todd Edwards"
+            class="opt group flex items-center gap-3.5 w-full px-[18px] py-3.5 rounded-[18px] text-left text-lg font-semibold border-[1.5px] border-transparent bg-white/70  transition hover:-translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo aria-checked:bg-white aria-checked:border-bevgo aria-checked:shadow-[0_8px_24px_rgba(225,6,19,.18)]
+          text-[{{ configConte.primary_color }}]
+          "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-[26px] h-[26px] shrink-0 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round] group-aria-checked:text-bevgo"
+            >
+              <path d="M9 18V6l11-2v12" />
+              <circle cx="6.5" cy="18" r="2.5" />
+              <circle cx="17.5" cy="16" r="2.5" />
+            </svg>
+            {{ title }}
+          </button>
+
+          <button
+            role="radio"
+            aria-checked="true"
+            data-name="Provenance"
+            class="opt group flex items-center gap-3.5 w-full px-[18px] py-3.5 rounded-[18px] text-left text-lg font-semibold border-[1.5px] border-transparent bg-white/70 transition hover:-translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo aria-checked:bg-white aria-checked:border-bevgo aria-checked:shadow-[0_8px_24px_rgba(225,6,19,.18)]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-[26px] h-[26px] shrink-0 fill-none stroke-current stroke-[1.7] [stroke-linecap:round] [stroke-linejoin:round] group-aria-checked:text-bevgo"
+            >
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" />
+            </svg>
+            {{ artist }}
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <button
+            id="play"
+            aria-label="Reproducir"
+            (click)="playMusic()"
+            class="cursor-pointer w-14 h-14 rounded-full grid place-items-center text-white bg-gradient-to-br from-bevgo transition hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo"
+            [ngClass]="{ 'shadow-[0_10px_24px_rgba(225,6,19,.4)]': play === true }"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-[22px] h-[22px] fill-[{{ configConte.primary_color }}]"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+          <button
+            id="stop"
+            aria-label="Detener"
+            (click)="pauseMusic()"
+            class="cursor-pointer w-14 h-14 rounded-full grid place-items-center text-white bg-gradient-to-br from-bevgo transition hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo"
+            [ngClass]="{ 'shadow-[0_10px_24px_rgba(225,6,19,.4)]': play === false }"
+          >
+            <svg viewBox="0 0 24 24" class="w-[22px] h-[22px] fill-bevgo">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+          </button>
+          <div
+            class="flex items-center gap-2.5 ml-2 text-sm text-zinc-500 min-h-6"
+            aria-live="polite"
+          >
+            <span class="eq flex items-end gap-[3px] h-[18px]" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+            <span id="msg">Listo para reproducir</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO: reemplaza el bloque de texto por <img src="logo.png" alt="Bevgo" class="max-h-36 object-contain"> -->
+      <aside
+        class="order-1 md:order-2 flex flex-col items-center justify-center text-center gap-1.5"
+      >
+        <img src="./images/{{ target }}/logo.png" alt="Bevgo" class="max-h-36 object-contain" />
+      </aside>
+    </main>
+  </body>
+} @else {
+  <app-loader></app-loader>
+}

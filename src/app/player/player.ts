@@ -1,0 +1,90 @@
+import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { firstValueFrom, interval, map, Subscription, switchMap } from 'rxjs';
+import { Loader } from '../components/loader/loader';
+
+@Component({
+  selector: 'app-player',
+  imports: [CommonModule, Loader],
+  templateUrl: './player.html',
+  styleUrl: './player.scss',
+})
+export class Player {
+  target: string = '';
+  configConte: any = false;
+  play: boolean = false;
+  artist = '';
+  title = '';
+  previousArtist?: string;
+  previousTitle?: string;
+  private htmlAudio?: HTMLAudioElement;
+  private subscription?: Subscription;
+  loader: boolean = true;
+  constructor(
+    private route: ActivatedRoute,
+    private http: HttpClient,
+  ) {}
+
+  async ngOnInit() {
+    this.target = this.route.snapshot.paramMap.get('target') ?? '';
+    this.configConte = await this.loadConfig();
+    this.htmlAudio = new Audio(`https://streams.exeamedia.com/${this.target}`);
+    this.htmlAudio.preload = 'none';
+    this.htmlAudio.crossOrigin = 'anonymous';
+
+    this.htmlAudio.addEventListener('play', () => (this.play = true));
+    this.htmlAudio.addEventListener('pause', () => (this.play = false));
+    this.htmlAudio.addEventListener('error', () => (this.play = false));
+
+    this.subscription = interval(2000)
+      .pipe(switchMap(() => this.getMetadata()))
+      .subscribe(({ artist, title }) => {
+        this.updateMetadata(artist, title);
+      });
+  }
+
+  async loadConfig(): Promise<any> {
+    const config = await firstValueFrom(this.http.get<any>(`./configs/${this.target}.json`));
+    return config;
+  }
+
+  playMusic() {
+    this.play = true;
+    this.htmlAudio?.play();
+  }
+
+  pauseMusic() {
+    this.play = false;
+    this.htmlAudio?.pause();
+  }
+
+  getMetadata() {
+    return this.http.get<any>('https://streams.exeamedia.com/status-json.xsl').pipe(
+      map((res) => {
+        const source = Array.isArray(res.icestats.source)
+          ? res.icestats.source.find((s: any) => s.listenurl?.includes(this.target))
+          : res.icestats.source;
+
+        const [artist, title] = source.title.split(' - ');
+
+        return {
+          artist,
+          title,
+        };
+      }),
+    );
+  }
+
+  private updateMetadata(artist: string, title: string): void {
+    if (artist !== this.artist || title !== this.title) {
+      this.previousArtist = this.artist;
+      this.previousTitle = this.title;
+
+      this.artist = artist;
+      this.title = title;
+      this.loader = false;
+    }
+  }
+}
