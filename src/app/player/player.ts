@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, DOCUMENT, Inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom, interval, map, Subscription, switchMap } from 'rxjs';
 import { Loader } from '../components/loader/loader';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-player',
@@ -25,6 +26,8 @@ export class Player {
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
+    private titleService: Title,
+    @Inject(DOCUMENT) private document: Document,
   ) {}
 
   async ngOnInit() {
@@ -35,6 +38,9 @@ export class Player {
     this.htmlAudio = new Audio(`https://streams.exeamedia.com/${this.target}`);
     this.htmlAudio.preload = 'none';
     this.htmlAudio.crossOrigin = 'anonymous';
+
+    this.titleService.setTitle(`Radio | ${this.configConte.title}`);
+    this.setFavicon(`./images/${this.target}/favicon.ico`);
 
     this.htmlAudio.addEventListener('play', () => (this.play = true));
     this.htmlAudio.addEventListener('pause', () => (this.play = false));
@@ -88,5 +94,17 @@ export class Player {
       this.title = title;
       this.loader = false;
     }
+  }
+
+  setFavicon(icon: string): void {
+    let link: HTMLLinkElement | null = this.document.querySelector("link[rel~='icon']");
+
+    if (!link) {
+      link = this.document.createElement('link');
+      link.rel = 'icon';
+      this.document.head.appendChild(link);
+    }
+
+    link.href = icon;
   }
 }

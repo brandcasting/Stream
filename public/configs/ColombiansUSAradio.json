@@ -1,6 +1,6 @@
 {
   "title": "Colombians USA Radio",
-  "background_player": "#FFFFFF",
+  "background_player": "rgb(255 255 255 / 60%)",
   "border_player": "#000000",
   "primary_color": "#000000",
   "secondary_color": "#FFFFFF",

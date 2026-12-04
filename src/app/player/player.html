@@ -2,7 +2,7 @@
 @if (!loader) {
   <body
     class="min-h-screen grid place-items-center p-6 font-sans text-zinc-900 bg-[#1b1713] bg-cover bg-center bg-no-repeat"
-    [style.background-image]="'url(./images/' + target + '/fondo.jpg)'"
+    [style.background-image]="'url(./images/' + target + '/fondo.png)'"
   >
     <main
       id="app"
@@ -12,7 +12,6 @@
        backdrop-blur-2xl backdrop-saturate-150 shadow-[0_30px_80px_rgba(0,0,0,.35)]"
       [style.background-color]="configConte.background_player"
       [style.border-color]="configConte.border_player"
-      [style.box-shadow]="configConte.shadow"
     >
       <!-- Reproductor -->
       <section aria-label="Reproductor" class="order-2 md:order-1">
@@ -105,7 +104,7 @@
 
       <!-- LOGO: reemplaza el bloque de texto por <img src="logo.png" alt="Bevgo" class="max-h-36 object-contain"> -->
       <aside
-        class="order-1 md:order-2 flex flex-col items-center justify-center text-center gap-1.5"
+        class="order-1 md:order-2 flex flex-col items-center justify-center text-center gap-1.5 pb-10"
       >
         <img src="./images/{{ target }}/logo.png" alt="Bevgo" class="max-h-36 object-contain" />
       </aside>
