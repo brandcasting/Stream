@@ -28,7 +28,9 @@ export class Player {
   ) {}
 
   async ngOnInit() {
-    this.target = this.route.snapshot.paramMap.get('target') ?? '';
+    this.target =
+      this.route.snapshot.paramMap.get('target') ?? (window as any).__BRAND_CASTING_PLAYER__ ?? '';
+
     this.configConte = await this.loadConfig();
     this.htmlAudio = new Audio(`https://streams.exeamedia.com/${this.target}`);
     this.htmlAudio.preload = 'none';
