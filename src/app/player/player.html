@@ -8,8 +8,11 @@
       id="app"
       class="w-full max-w-[920px] grid grid-cols-1 md:grid-cols-[1.25fr_1fr] gap-6 md:gap-8 items-center px-6 py-7 md:px-11 md:py-10 rounded-[36px] bg-[{{
         configConte.background_player
-      }}] border border-white/60
+      }}] border border-[{{ configConte.border_player }}]
        backdrop-blur-2xl backdrop-saturate-150 shadow-[0_30px_80px_rgba(0,0,0,.35)]"
+      [style.background-color]="configConte.background_player"
+      [style.border-color]="configConte.border_player"
+      [style.box-shadow]="configConte.shadow"
     >
       <!-- Reproductor -->
       <section aria-label="Reproductor" class="order-2 md:order-1">
@@ -25,6 +28,7 @@
             class="opt group flex items-center gap-3.5 w-full px-[18px] py-3.5 rounded-[18px] text-left text-lg font-semibold border-[1.5px] border-transparent bg-white/70  transition hover:-translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo aria-checked:bg-white aria-checked:border-bevgo aria-checked:shadow-[0_8px_24px_rgba(225,6,19,.18)]
           text-[{{ configConte.primary_color }}]
           "
+            [style.box-shadow]="configConte.shadow"
           >
             <svg
               viewBox="0 0 24 24"
@@ -42,6 +46,7 @@
             aria-checked="true"
             data-name="Provenance"
             class="opt group flex items-center gap-3.5 w-full px-[18px] py-3.5 rounded-[18px] text-left text-lg font-semibold border-[1.5px] border-transparent bg-white/70 transition hover:-translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo aria-checked:bg-white aria-checked:border-bevgo aria-checked:shadow-[0_8px_24px_rgba(225,6,19,.18)]"
+            [style.box-shadow]="configConte.shadow"
           >
             <svg
               viewBox="0 0 24 24"
@@ -60,11 +65,13 @@
             aria-label="Reproducir"
             (click)="playMusic()"
             class="cursor-pointer w-14 h-14 rounded-full grid place-items-center text-white bg-gradient-to-br from-bevgo transition hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo"
-            [ngClass]="{ 'shadow-[0_10px_24px_rgba(225,6,19,.4)]': play === true }"
+            [ngStyle]="{ 'box-shadow': play ? configConte.shadow : 'none' }"
+            [style.background-color]="configConte.buttons_color"
           >
             <svg
               viewBox="0 0 24 24"
-              class="w-[22px] h-[22px] fill-[{{ configConte.primary_color }}]"
+              class="w-[22px] h-[22px] fill-[{{ configConte.buttons_color_icon }}]"
+              [style.fill]="configConte.buttons_color_icon"
             >
               <path d="M8 5v14l11-7z" />
             </svg>
@@ -74,9 +81,14 @@
             aria-label="Detener"
             (click)="pauseMusic()"
             class="cursor-pointer w-14 h-14 rounded-full grid place-items-center text-white bg-gradient-to-br from-bevgo transition hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-bevgo"
-            [ngClass]="{ 'shadow-[0_10px_24px_rgba(225,6,19,.4)]': play === false }"
+            [ngStyle]="{ 'box-shadow': play === false ? configConte.shadow : 'none' }"
+            [style.background-color]="configConte.buttons_color"
           >
-            <svg viewBox="0 0 24 24" class="w-[22px] h-[22px] fill-bevgo">
+            <svg
+              viewBox="0 0 24 24"
+              class="w-[22px] h-[22px] fill-[{{ configConte.buttons_color_icon }}]"
+              [style.fill]="configConte.buttons_color_icon"
+            >
               <rect x="6" y="6" width="12" height="12" rx="2" />
             </svg>
           </button>
@@ -87,7 +99,6 @@
             <span class="eq flex items-end gap-[3px] h-[18px]" aria-hidden="true"
               ><i></i><i></i><i></i><i></i
             ></span>
-            <span id="msg">Listo para reproducir</span>
           </div>
         </div>
       </section>
