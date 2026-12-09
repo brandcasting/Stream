@@ -102,7 +102,9 @@
       <aside
         class="order-1 md:order-2 flex flex-col items-center justify-center text-center gap-1.5 pb-10"
       >
-        <img src="./images/{{ target }}/logo.png" alt="Bevgo" class="max-h-36 object-contain" />
+        <img src="./images/{{ target }}/logo.png" alt="Bevgo" 
+          class="max-h-36 object-contain"
+          [style.transform]="'scale(' + (configConte.logo_scale ?? 1) + ')'" />
       </aside>
     </main>
   </body>
