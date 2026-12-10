@@ -3,8 +3,8 @@
   "background_player": "rgb(255 255 255 / 70%)",
   "border_player": "#000000",
   "primary_color": "#000000",
-  "secondary_color": "#00000000",
+  "secondary_color": "#00a651",
   "buttons_color": "#FFFFFF",
-  "buttons_color_icon": "#00000000",
+  "buttons_color_icon": "#00a651",
   "shadow": "rgb(2 2 0) 0px 5px 12px"
 }
