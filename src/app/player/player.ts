@@ -23,6 +23,7 @@ export class Player {
   private htmlAudio?: HTMLAudioElement;
   private subscription?: Subscription;
   loader: boolean = true;
+
   constructor(
     private route: ActivatedRoute,
     private http: HttpClient,
@@ -35,13 +36,16 @@ export class Player {
       this.route.snapshot.paramMap.get('target') ?? (window as any).__BRAND_CASTING_PLAYER__ ?? '';
 
     this.configConte = await this.loadConfig();
-    this.initAnalytics(this.configConte.analytics_id);
+
     this.htmlAudio = new Audio(`https://streams.exeamedia.com/${this.target}`);
     this.htmlAudio.preload = 'none';
     this.htmlAudio.crossOrigin = 'anonymous';
 
     this.titleService.setTitle(`Radio | ${this.configConte.title}`);
     this.setFavicon(`./images/${this.target}/favicon.ico`);
+
+    // Google Analytics por emisora
+    this.initAnalytics(this.configConte.analytics_id);
 
     this.htmlAudio.addEventListener('play', () => (this.play = true));
     this.htmlAudio.addEventListener('pause', () => (this.play = false));
@@ -57,6 +61,36 @@ export class Player {
   async loadConfig(): Promise<any> {
     const config = await firstValueFrom(this.http.get<any>(`./configs/${this.target}.json`));
     return config;
+  }
+
+  // Inicializar Google Analytics
+  private initAnalytics(measurementId?: string): void {
+    if (!measurementId || !/^G-[A-Z0-9]+$/.test(measurementId)) {
+      return;
+    }
+
+    const win = window as any;
+
+    win.dataLayer = win.dataLayer || [];
+
+    win.gtag = win.gtag || function () {
+      win.dataLayer.push(arguments);
+    };
+
+    if (!this.document.getElementById('google-analytics')) {
+      const script = this.document.createElement('script');
+
+      script.id = 'google-analytics';
+      script.async = true;
+      script.src =
+        `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+
+      this.document.head.appendChild(script);
+
+      win.gtag('js', new Date());
+    }
+
+    win.gtag('config', measurementId);
   }
 
   playMusic() {
