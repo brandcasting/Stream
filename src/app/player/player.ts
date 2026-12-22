@@ -35,6 +35,7 @@ export class Player {
       this.route.snapshot.paramMap.get('target') ?? (window as any).__BRAND_CASTING_PLAYER__ ?? '';
 
     this.configConte = await this.loadConfig();
+    this.initAnalytics(this.configConte.analytics_id);
     this.htmlAudio = new Audio(`https://streams.exeamedia.com/${this.target}`);
     this.htmlAudio.preload = 'none';
     this.htmlAudio.crossOrigin = 'anonymous';
